@@ -101,6 +101,13 @@ export interface GrantTitipSessionInput {
   adminPrivateKey: Hex;
   network: NetworkName;
   expiryHours?: number;
+  /**
+   * The session's own signer key, in-memory only. ALWAYS pass one in a real
+   * run: without it the SDK generates an ephemeral key that exists only in
+   * the calling process's memory, and the granted authorization becomes
+   * permanently unusable if the process exits before the key is persisted.
+   */
+  sessionSignerKey?: Hex;
 }
 
 /** Grant the Titip session on Celo. First admin action also auto-registers ERC-8004. */
@@ -115,6 +122,9 @@ export async function grantTitipSession(
     expiry: titipSessionExpiry(input.expiryHours ?? 24),
     x402Tokens: [paymentTokenFor(input.network)],
     chainId: TITIP_CHAIN_IDS[input.network],
+    ...(input.sessionSignerKey
+      ? { sessionSigner: signerFromPrivateKey(input.sessionSignerKey) }
+      : {}),
   });
   return { session: result, result };
 }
