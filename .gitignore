@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+receipts/*.json
+!receipts/.gitkeep
+.DS_Store
