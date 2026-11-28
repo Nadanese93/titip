@@ -140,7 +140,7 @@ npx tsx scripts/verify-erc8004.ts <walletAddress> [txHash] [attributionTag]
 | Claim | Status | Source |
 |---|---|---|
 | Deadline 7 Dec 09:00 GMT, $5,000 pool, 4 tracks, rules, FAQ (sign-in alone meets Track 2; x402 has no tags yet) | ✅ verified | loops.house/agents-open-for-business |
-| Registration flow, attribution tag `celo_`+12 hex, tag-before-first-tx, publish endpoint | ✅ verified | celobuilders.xyz/skill.md (live copy) |
+| Registration flow, attribution tag `celo_949fcdf914c2` (issued at Loops enrollment 28 Nov 2026), tag-before-first-tx | ✅ verified | Loops House enroll page (live) |
 | Attribution SDK: `withAttribution`, `codeFromRepo`, `verifyTx` | ✅ verified | github.com/celo-org/attribution-tags — BUILDERS.md now returns HTTP 200 (was 503 during the earlier study) |
 | Agent Vault wallet live on Celo mainnet (USDC/USDT/USAT, Buy-only x402) | ✅ verified | docs.agentvault.io/dashboard/wallet (updated 24 Nov 2026) |
 | Agent Vault sign-in flow (`tokensForUrl` → mock tokens → `page.fill`) | ✅ verified against the real SDK | `@agentvault/playwright` 0.0.1 tarball installed as optional dep; `page.fillLogin` does NOT exist — corrected 28 Nov |

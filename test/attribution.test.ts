@@ -8,6 +8,10 @@ import {
 import { isValidAttributionTag, readEnv, requireMainnetTag } from "../src/config.js";
 
 describe("attribution tags", () => {
+  it("accepts the real enrolled tag (Loops, 28 Nov 2026)", () => {
+    expect(isValidAttributionTag("celo_949fcdf914c2")).toBe(true);
+  });
+
   it("local repo-derived tag has the celo_ + 12 hex shape", () => {
     expect(localTag()).toMatch(/^celo_[0-9a-f]{12}$/);
     expect(isValidAttributionTag(localTag())).toBe(true);

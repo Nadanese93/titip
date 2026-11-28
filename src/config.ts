@@ -93,8 +93,8 @@ export function readEnv(env: NodeJS.ProcessEnv = process.env): TitipEnv {
 export function requireMainnetTag(cfg: TitipEnv): string {
   if (cfg.network === "mainnet" && !cfg.attributionTag) {
     throw new Error(
-      "CELO_ATTRIBUTION_TAG is required for mainnet: register at Loops/Celo Builders " +
-        "first (the tag is celo_ + 12 hex, derived from the GitHub owner/repo slug) " +
+      "CELO_ATTRIBUTION_TAG is required for mainnet: register at Loops House " +
+        "first (the tag is celo_ + 12 hex, issued at enrollment) " +
         "and wire it in BEFORE the first transaction. Refusing to run untagged on mainnet.",
     );
   }
