@@ -110,5 +110,20 @@ async function main(): Promise<void> {
 
 main().catch((err) => {
   console.error("grant-session failed:", err instanceof Error ? err.message : err);
+  // Dump the full error shape (code, relayMessage, detail, cause chain) — the
+  // SDK's human sentence hides the relay's actual failure; the log needs it.
+  const seen = new WeakSet();
+  const dump = (e: unknown, depth: number): unknown => {
+    if (depth > 3 || e === null || typeof e !== "object") return e;
+    if (seen.has(e as object)) return "[circular]";
+    seen.add(e as object);
+    const out: Record<string, unknown> = {};
+    for (const k of Object.keys(e as Record<string, unknown>)) {
+      const v = (e as Record<string, unknown>)[k];
+      out[k] = typeof v === "bigint" ? `${v}n` : v instanceof Error ? dump(v, depth + 1) : v;
+    }
+    return out;
+  };
+  console.error("full error:", JSON.stringify(dump(err, 0), null, 2).slice(0, 4000));
   process.exit(1);
 });

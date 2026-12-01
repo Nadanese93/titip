@@ -41,7 +41,7 @@ export function titipSessionPermissions(network: NetworkName): SessionPermission
   return {
     calls: [
       // Permit2 transferFrom — the rail x402 Permit2 payments settle through.
-      { to: "0x000000000022D473030F116dDEE9F7B43aC78BA3" as Address, signature: "permitTransferFrom((address,address,uint160,uint256),(address,uint256),address,bytes)" },
+      { to: "0x000000000022D473030F116dDEE9F6B43aC78BA3" as Address, signature: "permitTransferFrom((address,address,uint160,uint256),(address,uint256),address,bytes)" },
       // The payment token itself (transfer / transferWithAuthorization).
       { to: paymentToken, signature: "transfer(address,uint256)" },
       { to: paymentToken, signature: "transferWithAuthorization(address,address,uint256,uint256,uint256,bytes32,bytes)" },
