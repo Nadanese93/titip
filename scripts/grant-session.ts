@@ -11,9 +11,13 @@
  * logged, or written anywhere else. Only public facts reach stdout:
  * wallet address, tx hash, agent id, session expiry.
  *
- * Usage: npx tsx scripts/grant-session.ts [sepolia|mainnet]
+ * Usage: npx tsx scripts/grant-session.ts [sepolia|mainnet] [--no-register]
  * Default network is sepolia. Mainnet refuses to run unless the operator
  * passes "mainnet" explicitly AND the wallet holds enough CELO for gas.
+ * --no-register skips the KeyStore registry write: use it when re-granting
+ * an already-registered session key (the write reverts with "KeyStore: key
+ * already registered"). The account authorization still runs, so the
+ * session works identically with the new expiry/permissions.
  */
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -97,6 +101,7 @@ async function main(): Promise<void> {
     adminPrivateKey: adminKey,
     network,
     sessionSignerKey: sessionKey,
+    ...(process.argv.includes("--no-register") ? { register: false } : {}),
   });
   const r = result as unknown as Record<string, unknown>;
   console.log(`Grant status: ${String(r.status ?? "n/a")}`);

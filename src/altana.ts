@@ -108,6 +108,16 @@ export interface GrantTitipSessionInput {
    * permanently unusable if the process exits before the key is persisted.
    */
   sessionSignerKey?: Hex;
+  /**
+   * Register the session's public key in the KeyStore registry (SDK default
+   * true). Pass false when re-granting an already-registered key: the
+   * KeyStore write reverts with "key already registered" (seen on Sepolia
+   * 4 Dec 2026 when re-granting the 28 Nov session signer). With false the
+   * account authorization still runs with the new expiry/permissions, so
+   * the session works identically; the key stays visible in the KeyStore
+   * from its first registration.
+   */
+  register?: boolean;
 }
 
 /** Grant the Titip session on Celo. First admin action also auto-registers ERC-8004. */
@@ -122,6 +132,7 @@ export async function grantTitipSession(
     expiry: titipSessionExpiry(input.expiryHours ?? 24),
     x402Tokens: [paymentTokenFor(input.network)],
     chainId: TITIP_CHAIN_IDS[input.network],
+    ...(input.register !== undefined ? { register: input.register } : {}),
     ...(input.sessionSignerKey
       ? { sessionSigner: signerFromPrivateKey(input.sessionSignerKey) }
       : {}),
